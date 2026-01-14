@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>A Letter from Joel</title>
+        <meta name="description" content="A letter-style note from Joel." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --bg: #f4f0e8;
+                --ink: #1b1b1b;
+                --muted: rgba(27, 27, 27, 0.72);
+                --paper: #fbf7ef;
+                --shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+                --shadow-soft: 0 10px 22px rgba(0, 0, 0, 0.14);
+                --radius: 18px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                height: 100%;
+            }
+
+            body {
+                margin: 0;
+                color: var(--ink);
+                background:
+                    radial-gradient(
+                        900px 520px at 15% 10%,
+                        rgba(255, 255, 255, 0.75),
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        900px 600px at 85% 15%,
+                        rgba(255, 255, 255, 0.6),
+                        transparent 60%
+                    ),
+                    linear-gradient(180deg, #f7f2e8, var(--bg));
+                font-family: "Cormorant Garamond", ui-serif, Georgia, serif;
+                letter-spacing: 0.2px;
+            }
+
+            /* subtle desk grain */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                background: repeating-linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.02) 0px,
+                    rgba(0, 0, 0, 0.02) 1px,
+                    transparent 1px,
+                    transparent 9px
+                );
+                mix-blend-mode: multiply;
+                opacity: 0.55;
+            }
+
+            .wrap {
+                min-height: 100svh; /* mobile safe viewport */
+                display: grid;
+                place-items: center;
+                padding: clamp(18px, 4vw, 56px) 16px;
+            }
+
+            .scene {
+                width: min(980px, 100%);
+                display: grid;
+                gap: clamp(10px, 2vw, 18px);
+                justify-items: center;
+            }
+
+            /* container panel */
+            .still {
+                width: min(920px, 100%);
+                position: relative;
+                padding: clamp(14px, 2.6vw, 26px) clamp(12px, 2.2vw, 20px);
+                border-radius: var(--radius);
+                background: rgba(255, 255, 255, 0.55);
+                border: 1px solid rgba(0, 0, 0, 0.06);
+                box-shadow: var(--shadow-soft);
+                overflow: hidden;
+            }
+
+            .still::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(
+                        700px 200px at 50% 0%,
+                        rgba(0, 0, 0, 0.05),
+                        transparent 70%
+                    ),
+                    radial-gradient(
+                        500px 250px at 20% 80%,
+                        rgba(0, 0, 0, 0.04),
+                        transparent 70%
+                    );
+                pointer-events: none;
+                opacity: 0.7;
+            }
+
+            /* Responsive sizing via clamp so it works on ALL widths */
+            .envelope-wrap {
+                position: relative;
+                width: min(820px, 100%);
+                margin: 0 auto;
+                display: grid;
+                place-items: center;
+                /* Remove the fixed height and add min-height instead */
+                min-height: clamp(320px, 50vw, 520px);
+                /* Add padding to prevent content from touching edges */
+                padding: 20px 0;
+            }
+
+            .envelope {
+                position: absolute;
+                width: min(760px, 96%);
+                /* Change height to min-height so it expands */
+                min-height: clamp(230px, 34vw, 340px);
+                /* Add height auto for better content fitting */
+                height: auto;
+                background: #f3ebdd;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                border-radius: 14px;
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+                overflow: visible; /* Changed from hidden to visible */
+                /* Add bottom padding for the flap */
+                padding-bottom: 40px;
+            }
+
+            /* Update the envelope flap positioning */
+            .envelope::before {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: -2px;
+                transform: translateX(-50%);
+                width: 0;
+                height: 0;
+                border-left: clamp(160px, 22vw, 380px) solid transparent;
+                border-right: clamp(160px, 22vw, 380px) solid transparent;
+                border-bottom: clamp(120px, 17vw, 210px) solid #efe4d2;
+                filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.12));
+                /* Add z-index to ensure flap stays above content */
+                z-index: 1;
+            }
+
+            /* Update the card positioning */
+            .card {
+                position: relative;
+                width: min(680px, 92%);
+                background: var(--paper);
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                border-radius: 14px;
+                box-shadow: var(--shadow);
+                padding: clamp(18px, 3.2vw, 40px) clamp(16px, 3vw, 36px);
+                /* Remove fixed min-height and let content determine height */
+                min-height: auto;
+                /* Add margin to ensure it doesn't touch the flap */
+                margin-top: 20px;
+                /* Slightly reduce rotation for better visibility */
+                transform: rotate(-2.5deg);
+                z-index: 2;
+            }
+
+            /* Add media query for better mobile responsiveness */
+            @media (max-width: 768px) {
+                .envelope-wrap {
+                    min-height: auto;
+                    padding: 15px 0;
+                }
+
+                .envelope {
+                    min-height: auto;
+                    padding-bottom: 30px;
+                }
+
+                .card {
+                    margin-top: 15px;
+                    transform: rotate(-1deg);
+                }
+            }
+
+            @media (max-width: 420px) {
+                .card {
+                    transform: rotate(0deg);
+                    margin-top: 10px;
+                }
+            }
+
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 14px;
+                pointer-events: none;
+                background:
+                    radial-gradient(
+                        120px 60px at 25% 18%,
+                        rgba(0, 0, 0, 0.03),
+                        transparent 70%
+                    ),
+                    radial-gradient(
+                        140px 70px at 78% 22%,
+                        rgba(0, 0, 0, 0.025),
+                        transparent 70%
+                    ),
+                    repeating-linear-gradient(
+                        0deg,
+                        rgba(0, 0, 0, 0.012) 0px,
+                        rgba(0, 0, 0, 0.012) 1px,
+                        transparent 1px,
+                        transparent 7px
+                    );
+                opacity: 0.65;
+            }
+
+            .script-title {
+                font-family: "Great Vibes", cursive;
+                font-size: clamp(32px, 6vw, 64px);
+                margin: 2px 0 10px;
+                color: #2b2b2b;
+                letter-spacing: 0.2px;
+                line-height: 1;
+            }
+
+            .subtitle {
+                margin: 0 0 16px;
+                color: var(--muted);
+                font-size: clamp(13px, 2.2vw, 16px);
+            }
+
+            .divider {
+                height: 1px;
+                background: rgba(0, 0, 0, 0.1);
+                margin: 16px 0 14px;
+            }
+
+            .letter {
+                position: relative;
+                z-index: 1;
+                font-size: clamp(16px, 2.5vw, 19px);
+                line-height: 1.7;
+            }
+
+            .letter p {
+                margin: 0 0 14px;
+            }
+            .letter p:last-child {
+                margin-bottom: 0;
+            }
+
+            .sign {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 14px;
+                margin-top: clamp(14px, 2.4vw, 22px);
+            }
+
+            .sig-name {
+                font-weight: 600;
+                font-size: clamp(16px, 2.6vw, 18px);
+            }
+
+            .sig-meta {
+                font-size: clamp(12px, 2.1vw, 14px);
+                color: var(--muted);
+            }
+
+            .seal {
+                width: clamp(44px, 7vw, 60px);
+                height: clamp(44px, 7vw, 60px);
+                border-radius: 999px;
+                background:
+                    radial-gradient(
+                        circle at 30% 30%,
+                        rgba(255, 255, 255, 0.65),
+                        rgba(0, 0, 0, 0.05)
+                    ),
+                    linear-gradient(135deg, #caa87b, #e6d2a6);
+                border: 1px solid rgba(0, 0, 0, 0.12);
+                box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+                display: grid;
+                place-items: center;
+                font-size: clamp(18px, 3vw, 22px);
+                opacity: 0.95;
+                flex: 0 0 auto;
+            }
+
+            .caption {
+                width: min(920px, 100%);
+                text-align: center;
+                color: rgba(27, 27, 27, 0.62);
+                font-size: clamp(12px, 2vw, 14px);
+                padding-bottom: 6px;
+            }
+
+            /* Phone-specific: remove tilt to maximize readable space */
+            @media (max-width: 420px) {
+                .card {
+                    transform: rotate(0deg);
+                }
+            }
+
+            /* Print-friendly */
+            @media print {
+                body {
+                    background: #fff;
+                }
+                body::before {
+                    display: none;
+                }
+                .still {
+                    box-shadow: none;
+                    background: #fff;
+                }
+                .envelope {
+                    box-shadow: none;
+                }
+                .card {
+                    box-shadow: none;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <main class="wrap">
+            <section class="scene">
+                <div class="still" aria-label="Envelope and letter scene">
+                    <div class="envelope-wrap">
+                        <div class="envelope" aria-hidden="true"></div>
+
+                        <article
+                            class="card"
+                            role="article"
+                            aria-label="Letter from Joel"
+                        >
+                            <div class="divider" aria-hidden="true"></div>
+
+                            <div class="letter">
+                                <h1 class="script-title">Hello there</h1>
+
+                                <p>
+                                    Thank you for opening this note, it's Joel
+                                    here.<br />
+                                    If you've read till here don't stop, go on.
+                                    You're just about 1/4 done :P
+                                </p>
+
+                                <p>
+                                    Time flies, and it's been 4 years. I'm going
+                                    to graduate and i'm sure you're in a good
+                                    season of life as well. if you're not i owe
+                                    you a penny, and you can talk to me bout it
+                                    🪙 ;)
+                                </p>
+
+                                <p>
+                                    Risk, wealth, retirement, legacy, I've done
+                                    it all. Planning for people at your age, and
+                                    beyond.
+                                </p>
+
+                                <p>
+                                    Some major healthcare updates are happening
+                                    this year that concerns all of us—you and
+                                    your family, and I hope I could be the one
+                                    to shed some light to you about it as well.
+                                </p>
+
+                                <p>
+                                    I fell in love with this job, wandered off
+                                    to find myself, and came back falling even
+                                    deeper into it. And I hope to share
+                                    something I hold so dearly with you too.
+                                </p>
+
+                                <p>
+                                    If you've read till here, thank you, I
+                                    really appreciate it. Or maybe I just wasted
+                                    a minute of yours (I hope not 😌)
+                                </p>
+
+                                <p>I'm looking forward to seeing you soon!</p>
+                            </div>
+
+                            <div class="sign">
+                                <div>
+                                    <div class="sig-name">— Joel</div>
+                                    <!--<div class="sig-meta">
+                                        Risk • Wealth • Retirement • Legacy
+                                    </div>-->
+                                </div>
+                                <div
+                                    class="seal"
+                                    title="Wax seal-ish"
+                                    aria-label="Seal"
+                                >
+                                    ✦
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
